@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kay's AI Comedy Lab — Files & News</title>
+  <style>
+    :root{
+      --accent1: #00d4ff;
+      --accent2: #ff4bd6;
+      --bg1: #0b0820;
+      --bg2: #120524;
+      --panel: rgba(255,255,255,0.04);
+      --text: #eaf6ff;
+      --muted: #a9c0d6;
+      --neon-glow: 0 6px 30px rgba(0,212,255,0.12), 0 2px 10px rgba(255,75,214,0.06);
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,212,255,0.04), transparent 6%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(255,75,214,0.03), transparent 5%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Hero banner (ใช้รูปที่พี่เคอัปโหลด) */
+    .hero{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:18px;
+      border-radius:14px;
+      margin:18px auto;
+      max-width:1100px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: var(--neon-glow);
+      overflow:hidden;
+      position:relative;
+      min-height:180px;
+      background-size:cover;
+      background-position:center;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;inset:0;
+      background: linear-gradient(90deg, rgba(11,8,32,0.6), rgba(18,5,36,0.35));
+      mix-blend-mode:overlay;
+      pointer-events:none;
+      border-radius:14px;
+    }
+    .hero-left{
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      width:62%;
+      padding:12px;
+    }
+    .logo-chip{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo-box{
+      width:84px;height:84px;border-radius:12px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;color:#021122;font-weight:800;font-size:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    .title{
+      font-size:20px;font-weight:800;letter-spacing:1px;color:var(--text);
+    }
+    .subtitle{color:var(--muted);font-size:13px}
+
+    .hero-cta{margin-top:8px;display:flex;gap:8px;align-items:center;z-index:2}
+    .btn{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#021122;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;
+      box-shadow:0 8px 30px rgba(0,0,0,0.45);
+    }
+
+    .hero-right{
+      margin-left:auto;z-index:2;width:36%;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+    }
+    .robot-strip{
+      display:flex;gap:8px;align-items:center;justify-content:center;
+      width:100%;padding:6px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .robot{
+      width:72px;height:72px;border-radius:10px;background:linear-gradient(180deg,#021122,#08324a);display:flex;align-items:center;justify-content:center;color:var(--accent1);font-weight:800;font-size:18px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6), 0 2px 12px rgba(0,212,255,0.08) inset;
+    }
+
+    /* layout */
+    .container{max-width:1100px;margin:0 auto;padding:14px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:16px}
+    .panel{
+      background:var(--panel);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(2,8,18,0.45);
+    }
+    h2{margin:0 0 10px 0;color:var(--accent1)}
+
+    .news-list{max-height:320px;overflow:auto;padding-right:6px}
+    .news-item{padding:10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);margin-bottom:8px}
+
+    .files-list{max-height:420px;overflow:auto;padding-right:6px}
+    .file-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.02)}
+
+    input, textarea{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px}
+    a.button-link{display:inline-block;text-decoration:none}
+    .small{color:var(--muted);font-size:13px}
+
+    footer{color:var(--muted);text-align:center;margin-top:18px;padding:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;padding-bottom:40px}
+      .hero{flex-direction:column;min-height:260px}
+      .hero-left{width:100%}
+      .hero-right{width:100%;flex-direction:row}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <div id="hero" class="hero" role="banner" aria-label="Kay's AI Comedy Lab banner">
+      <div class="hero-left">
+        <div class="logo-chip">
+          <div class="logo-box">KAI</div>
+          <div>
+            <div class="title">KAY'S AI COMEDY LAB</div>
+            <div class="subtitle">AI, AI Comedy & Creativity Combined — Laughing into the future</div>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <button id="signInBtn" class="btn">Sign in with Google</button>
+          <button id="showDownloadBtn" class="btn">Browse downloads</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="robot-strip" aria-hidden="true">
+          <div class="robot">😊</div>
+          <div class="robot">😮</div>
+          <div class="robot">🤖</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="grid" role="main">
+      <div>
+        <div class="panel">
+          <h2>📰 ข่าวสาร (News)</h2>
+          <div id="newsList" class="news-list small">กำลังโหลดข่าว...</div>
+
+          <div id="postArea" class="panel" style="margin-top:12px;display:none">
+            <div style="font-weight:700">สร้างข่าว (สำหรับเจ้าของ)</div>
+            <input id="newsTitle" placeholder="หัวข้อข่าว">
+            <textarea id="newsBody" rows="4" placeholder="เนื้อหาข่าว"></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="postNews" class="btn">เผยแพร่</button>
+              <button id="clearNews" class="btn" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)">ล้าง</button>
+            </div>
+            <div id="newsStatus" class="small" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>📁 ไฟล์สำหรับดาวน์โหลด</h2>
+          <div id="filesList" class="files-list small">กำลังโหลดไฟล์...</div>
+
+          <div id="uploadArea" class="panel" style="margin-top:12px;display:none">
+            <div style="font-weight:700">อัปโหลดไฟล์ (สำหรับเจ้าของ)</div>
+            <input id="fileInput" type="file">
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="uploadBtn" class="btn">อัปโหลด</button>
+              <button id="cancelUpload" class="btn" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)">ยกเลิก</button>
+            </div>
+            <div id="uploadStatus" class="small" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h2>สรุป / ตัวควบคุม</h2>
+          <div id="authArea" class="small">สถานะ: <span id="authState">ไม่ล็อกอิน</span></div>
+          <div style="margin-top:10px" class="small">
+            <b>คำแนะนำด่วน:</b>
+            <ul style="padding-left:16px;margin:6px 0">
+              <li>ล็อกอินด้วยบัญชี Google ที่ผูกกับ Firebase</li>
+              <li>หลังล็อกอิน จะเห็นส่วนอัปโหลดและสร้างข่าว</li>
+              <li>อัปโหลดภาพโปสเตอร์ที่ Console → Storage → เลือกไฟล์ → คัดลอก URL มาใส่ในตัวแปร BANNER_URL</li>
+            </ul>
+          </div>
+          <div style="margin-top:8px" class="small">Hosted on GitHub Pages • Storage by Firebase</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>© Kay's AI Comedy Lab • Built with Firebase</footer>
+  </div>
+
+  <!-- Firebase SDKs (compat for simple HTML use) -->
+  <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-storage-compat.js"></script>
+
+  <script>
+    /***** === IMPORTANT: PASTE YOUR BANNER URL HERE === *****
+     * Upload your poster/banner in Firebase Console -> Storage,
+     * get the download URL and paste it below as a string.
+     */
+    const BANNER_URL = "PASTE_YOUR_BANNER_URL_HERE"; // <-- แก้ที่นี่
+
+    // Firebase config (คุณใส่ค่าที่ได้จาก Firebase console)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCiFUw5AaQTurxiYvJcXGcw1uypXEP3gDE",
+      authDomain: "my-files-site.firebaseapp.com",
+      projectId: "my-files-site",
+      storageBucket: "my-files-site.firebasestorage.app",
+      messagingSenderId: "897827968589",
+      appId: "1:897827968589:web:0710dbe86007ed74386e04",
+      measurementId: "G-J7N9ZWG3H9"
+    };
+
+    // init firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const storage = firebase.storage();
+
+    // UI refs
+    const signInBtn = document.getElementById('signInBtn');
+    const postArea = document.getElementById('postArea');
+    const uploadArea = document.getElementById('uploadArea');
+    const authState = document.getElementById('authState');
+    const newsList = document.getElementById('newsList');
+    const filesList = document.getElementById('filesList');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const newsStatus = document.getElementById('newsStatus');
+
+    // set banner if provided
+    if (BANNER_URL && BANNER_URL !== "PASTE_YOUR_BANNER_URL_HERE") {
+      document.getElementById('hero').style.backgroundImage = `linear-gradient(90deg, rgba(11,8,32,0.35), rgba(18,5,36,0.25)), url("${BANNER_URL}")`;
+    } else {
+      // fallback stylized circuit background if no banner
+      document.getElementById('hero').style.backgroundImage = `radial-gradient(circle at 20% 20%, rgba(0,212,255,0.06), transparent 10%), linear-gradient(90deg, rgba(255,75,214,0.02), transparent)`;
+    }
+
+    // Auth handlers
+    signInBtn.addEventListener('click', ()=>{
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider).catch(err=>alert('Login failed: '+err.message));
+    });
+
+    auth.onAuthStateChanged(async user=>{
+      if (user) {
+        authState.textContent = user.email;
+        // show owner UI - simple approach: only owner (first signer) will be allowed by rules to write
+        postArea.style.display = 'block';
+        uploadArea.style.display = 'block';
+        // show UID (debug in console)
+        console.log("Logged in user uid:", user.uid);
+      } else {
+        authState.textContent = 'ไม่ล็อกอิน';
+        postArea.style.display = 'none';
+        uploadArea.style.display = 'none';
+      }
+    });
+
+    // News: load & post
+    async function loadNews(){
+      newsList.innerHTML = '<div class="small">กำลังโหลดข่าว...</div>';
+      try{
+        const q = await db.collection('news').orderBy('createdAt','desc').get();
+        if(q.empty){ newsList.innerHTML = '<div class="small">ยังไม่มีข่าว</div>'; return; }
+        newsList.innerHTML = '';
+        q.forEach(doc=>{
+          const d = doc.data();
+          const el = document.createElement('div');
+          el.className = 'news-item';
+          el.innerHTML = `<div style="font-weight:700">${d.title||''}</div><div class="small">${d.createdAt? new Date(d.createdAt.toDate()).toLocaleString():''}</div><div style="margin-top:6px">${(d.body||'').replace(/\n/g,'<br>')}</div>`;
+          newsList.appendChild(el);
+        });
+      }catch(e){
+        newsList.innerHTML = '<div class="small">โหลดข่าวล้มเหลว</div>';
+        console.error(e);
+      }
+    }
+    document.getElementById('postNews')?.addEventListener('click', async ()=>{
+      const t = document.getElementById('newsTitle').value.trim();
+      const b = document.getElementById('newsBody').value.trim();
+      if(!t||!b){ newsStatus.textContent = 'กรอกหัวข้อและเนื้อหา'; return; }
+      try{
+        newsStatus.textContent = 'กำลังโพสต์...';
+        await db.collection('news').add({title:t, body:b, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+        newsStatus.textContent = 'โพสต์แล้ว';
+        document.getElementById('newsTitle').value='';
+        document.getElementById('newsBody').value='';
+        loadNews();
+      }catch(e){
+        newsStatus.textContent = 'โพสต์ล้มเหลว';
+        console.error(e);
+      }
+    });
+
+    // Files: list & upload
+    async function loadFiles(){
+      filesList.innerHTML = '<div class="small">กำลังโหลดไฟล์...</div>';
+      try{
+        const listRef = storage.ref();
+        const res = await listRef.listAll();
+        if(!res.items.length){ filesList.innerHTML = '<div class="small">ยังไม่มีไฟล์</div>'; return; }
+        filesList.innerHTML = '';
+        for(const it of res.items){
+          const url = await it.getDownloadURL();
+          const el = document.createElement('div');
+          el.className='file-item';
+          el.innerHTML = `<div style="flex:1"><div style="font-weight:700">${it.name}</div><div class="small">${it.fullPath}</div></div><div><a class="button-link" href="${url}" target="_blank"><button class="btn">ดาวน์โหลด</button></a></div>`;
+          filesList.appendChild(el);
+        }
+      }catch(e){
+        filesList.innerHTML = '<div class="small">โหลดไฟล์ล้มเหลว</div>';
+        console.error(e);
+      }
+    }
+
+    document.getElementById('uploadBtn')?.addEventListener('click', async ()=>{
+      const f = document.getElementById('fileInput').files[0];
+      if(!f) return alert('เลือกไฟล์ก่อน');
+      uploadStatus.textContent = 'กำลังอัปโหลด...';
+      try{
+        const ref = storage.ref().child(f.name);
+        const task = ref.put(f);
+        task.on('state_changed', snap=>{
+          uploadStatus.textContent = 'อัปโหลด ' + Math.round((snap.bytesTransferred/snap.totalBytes)*100) + '%';
+        });
+        await task;
+        uploadStatus.textContent = 'อัปโหลดสำเร็จ';
+        loadFiles();
+      }catch(e){
+        uploadStatus.textContent = 'อัปโหลดล้มเหลว';
+        console.error(e);
+      }
+    });
+
+    // initial load
+    loadNews();
+    loadFiles();
+
+    // auto refresh lists every 60s
+    setInterval(()=>{ loadNews(); loadFiles(); }, 60000);
+  </script>
+</body>
+</html>
